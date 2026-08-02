@@ -30,7 +30,10 @@ export default function Navbar() {
   return (
     <>
       <nav className="navbar">
-        <div className="navbar-logo">Case Management</div>
+        <div className="navbar-logo">
+          <img src="/logo.png" alt="Case Management logo" className="navbar-logo-icon" />
+          Case Management
+        </div>
 
         <div className="navbar-right">
           {user ? (

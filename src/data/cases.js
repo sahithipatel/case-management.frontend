@@ -50,6 +50,9 @@ function generateCases(count) {
       dueDate,
       priority: randomItem(PRIORITIES),
       flagged: Math.random() < 0.18,
+      comments: [],
+      approval: 'pending',
+      status: 'open',
     })
   }
   return cases

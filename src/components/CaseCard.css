@@ -1,17 +1,23 @@
 .case-card {
   width: 100%;
+  min-height: 120px;
   display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 20px 28px;
+  align-items: stretch;
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--bg);
+  overflow: hidden;
+  cursor: pointer;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.05),
     0 10px 20px -6px rgba(0, 0, 0, 0.12),
     0 20px 36px -12px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .case-card:hover {
@@ -38,6 +44,77 @@
   }
 }
 
+.case-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 36px;
+  transition: background 0.2s ease;
+}
+
+.case-card-flagged {
+  background: rgba(224, 69, 60, 0.08);
+}
+
+.case-card-top {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.case-card-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.due-field {
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.case-card-comments {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 90px;
+  overflow-y: auto;
+}
+
+.comment-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--social-bg);
+}
+
+.comment-text {
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.comment-date {
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+
 .case-card-left {
   display: flex;
   align-items: center;
@@ -48,19 +125,29 @@
 
 .case-id {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-h);
 }
 
-.flag-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(224, 69, 60, 0.12);
+.flag-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.flag-toggle:hover {
+  background: var(--social-bg);
+}
+
+.flag-toggle.flag-active {
   color: #e0453c;
-  white-space: nowrap;
 }
 
 .case-card-fields {
@@ -73,7 +160,7 @@
 .case-card-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   min-width: 110px;
   text-align: left;
 }
@@ -87,17 +174,9 @@
 }
 
 .field-value {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--text-h);
-}
-
-.case-card-right {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-left: auto;
-  flex-shrink: 0;
 }
 
 .priority-badge {
@@ -106,6 +185,8 @@
   padding: 4px 12px;
   border-radius: 999px;
   white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .priority-badge.priority-low {
@@ -123,29 +204,74 @@
   color: #e0453c;
 }
 
-.pending-days {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-  white-space: nowrap;
-  min-width: 100px;
-  text-align: right;
+.case-card-days {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-left: 1px solid var(--border);
 }
 
-.pending-days.overdue {
+.case-card-days.days-ontrack {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.case-card-days.days-overdue {
+  background: rgba(224, 69, 60, 0.1);
+}
+
+.days-value {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.days-ontrack .days-value {
+  color: #16a34a;
+}
+
+.days-overdue .days-value {
   color: #e0453c;
+}
+
+.days-caption {
+  font-size: 12px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.days-ontrack .days-caption {
+  color: #16a34a;
+}
+
+.days-overdue .days-caption {
+  color: #e0453c;
 }
 
 @media (max-width: 900px) {
   .case-card {
+    flex-direction: column;
+  }
+
+  .case-card-top {
     flex-wrap: wrap;
     gap: 16px;
   }
 
-  .case-card-right {
-    margin-left: 0;
+  .case-card-bottom {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .case-card-days {
     width: 100%;
-    justify-content: space-between;
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
   }
 }

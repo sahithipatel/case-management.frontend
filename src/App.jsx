@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import CaseGrid from './components/CaseGrid'
+import LandingPage from './components/LandingPage'
 import { useAuth } from './context/AuthContext'
 import './App.css'
 
@@ -17,12 +18,7 @@ function App() {
           <CaseGrid />
         </>
       ) : (
-        <section id="center">
-          <div>
-            <h1>Case Management</h1>
-            <p>Log in to view and manage your cases.</p>
-          </div>
-        </section>
+        <LandingPage />
       )}
     </>
   )
