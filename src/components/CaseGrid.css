@@ -1,0 +1,26 @@
+.case-grid-wrap {
+  padding: 24px;
+  text-align: left;
+}
+
+.case-grid-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.case-grid-header h2 {
+  margin: 0;
+}
+
+.case-count {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.case-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}

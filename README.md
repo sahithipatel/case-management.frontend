@@ -1,4 +1,6 @@
-# React + Vite
+# case-management.frontend
+
+React + Vite frontend for Case Management.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
